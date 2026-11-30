@@ -1,4 +1,4 @@
-/* fix the way it looks on my mac's display - on the display at school */
+
 
 
 
@@ -314,3 +314,92 @@ body {
   flex-wrap: wrap;
   justify-content: space-around;
 } */
+
+
+
+.tempdivcart {
+  position: fixed;
+  top: 0;
+  right: -50rem;
+  height: 100vh;
+  width: 45vh;
+
+  background-color: lightgoldenrodyellow;
+  color: #ffffff;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.tempdivcart.active {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-header h2 {
+  font-size: 3.5rem;
+}
+
+.close-cart {
+  background-color: #e05252;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cart-item {
+  background-color: #525c68;
+  padding: 1.5rem;
+  border-radius: 0.8rem;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.cart-item h3 {
+  font-size: 1.8rem;
+}
+
+.cart-item p {
+  font-size: 1.5rem;
+}
+
+.remove-item {
+  background-color: #d94c4c;
+  color: white;
+  border: none;
+  padding: 0.8;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.card-footer {
+  padding: 2rem;
+}
+
+.cart-total {
+  font-size: 2.5rem;
+}
+
+.close-cart {
+  background-color: #605dff;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1.7;
+  cursor: pointer;
+}

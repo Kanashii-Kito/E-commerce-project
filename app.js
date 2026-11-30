@@ -171,6 +171,55 @@ function calculateTotal() {
   return shopping_cart.reduce((total, item) => total + item.price, 0);
 }
 
+const cart = document.querySelector(".tempdivcart");
+const cartItems = document.querySelector(".cart-items");
+const cartTotal = document.querySelector(".cart-total");
+
+const showCart = document.querySelector(".cart-btn");
+
+showCart.addEventListener("click", () => {
+  cart.classList.add("active");
+  console.log("idiot");
+  console.log(cart.classList);
+  renderCart();
+});
+
+const closeCart = document.querySelector(".close-cart");
+
+closeCart.addEventListener("click", () => {
+  cart.classList.remove("active");
+});
+
+function renderCart() {
+  cartItems.innerHTML = "";
+  if (shopping_cart.length === 0) {
+    cartItems.innerHTML = `
+            <h2 style="font-size: 2rem;">
+                Your cart is empty!
+            </h2>
+        `;
+  }
+
+  shopping_cart.forEach((item) => {
+    cartItems.insertAdjacentHTML(
+      "beforeend",
+      `
+            <div class="cart-item">
+                <div>
+                    <h3>${item.name}</h3>
+                    <p>${item.price.toLocaleString()} Credits</p>
+                </div>
+                <button class="remove-item" data-name="${item.name}">
+                    Remove
+                </button>
+            </div>
+            `,
+    );
+  });
+
+  cartTotal.textContent = `Total: ${calculateTotal().toLocaleString()} Credits`;
+}
+
 const container = document.querySelector(".container");
 
 function cat(items) {
@@ -188,7 +237,9 @@ function cat(items) {
           alt="${item.name}"
         />
         <p class="card-price frt3 blah">Price : ${item.price} Credits</p>
-        <button class="card-btn">Add to Cart</button>
+        <button class="card-btn" data-name="${item.name}">
+        Add to Cart
+        </button>
       </div>`,
     );
   });
