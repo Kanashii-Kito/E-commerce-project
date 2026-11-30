@@ -179,7 +179,6 @@ const showCart = document.querySelector(".cart-btn");
 
 showCart.addEventListener("click", () => {
   cart.classList.add("active");
-  console.log("idiot");
   console.log(cart.classList);
   renderCart();
 });
@@ -195,7 +194,7 @@ function renderCart() {
   if (shopping_cart.length === 0) {
     cartItems.innerHTML = `
             <h2 style="font-size: 2rem;">
-                Your cart is empty!
+                Your cart is empty
             </h2>
         `;
   }
@@ -294,3 +293,12 @@ stupidButtons.forEach((btn) => {
 //   crash.push(new Array(1e7).fill("ID10T"));
 //   console.log(crash);
 // }
+
+//
+//
+// document.querySelector("form").addEventListener("submit", function (event) {
+//   event.preventDefault();
+//   let x = document.querySelector("#coupon");
+//   console.log(x.value);
+//   x.value = "";
+// });

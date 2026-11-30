@@ -303,16 +303,7 @@ body {
 
 
 /* .style245 {
-  background-color: rgba(60, 60, 63, 0.933);
-  color: #ffffff;
-  margin: 2.5rem 3.5rem;
-  padding: 1.475rem;
-  border-radius: 0.8rem;
-  gap: 1.5rem;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: space-around;
+  font
 } */
 
 
@@ -322,7 +313,7 @@ body {
   top: 0;
   right: -50rem;
   height: 100vh;
-  width: 45vh;
+  width: 47vh;
 
   background-color: gray;
   color: #ffffff;
@@ -402,4 +393,19 @@ body {
   border-radius: 0.5rem;
   font-size: 1.7;
   cursor: pointer;
+}
+
+.clear-cart {
+  height: 4rem;
+  width: 11rem;
+  font-size: 1.7rem;
+  border-radius: 1rem;
+}
+
+.clear-cart:hover {
+  background-color: #d14646da;
+  cursor: pointer;
+  height: 4rem;
+  width: 11rem;
+  font-size: 1.7rem;
 }
