@@ -163,7 +163,7 @@ shop_catlog.forEach((item) => {
 let shopping_cart = [];
 let currentItems = shop_catlog;
 
-const dis_code = ["imbroke", "discount", "meow"];
+const dis_codes = ["imbroke", "discount", "meow"];
 const discountPercentage = 0.75;
 let appliedCode = false;
 
@@ -224,7 +224,7 @@ function getSubtotal() {
   );
 }
 
-function getDiscountAmmount() {
+function getDiscountAmount() {
   if (appliedCode) {
     return getSubtotal() * discountPercentage;
   }
@@ -232,7 +232,7 @@ function getDiscountAmmount() {
 }
 
 function calculateTotal() {
-  return getSubtotal() - getDiscountAmmount();
+  return getSubtotal() - getDiscountAmount();
 }
 
 const cart = document.querySelector(".tempdivcart");
