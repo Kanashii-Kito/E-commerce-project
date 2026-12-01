@@ -1,7 +1,3 @@
-
-
-
-
 @import url('https://fonts.googleapis.com/css2?family=Meow+Script&display=swap');
 
 html,
@@ -408,4 +404,16 @@ body {
   height: 4rem;
   width: 11rem;
   font-size: 1.7rem;
+}
+
+.tr3 {
+  font-size: 3rem;
+}
+
+.tr1 {
+  font-size: 1.8rem;
+}
+
+.tr1:hover {
+  cursor: pointer;
 }

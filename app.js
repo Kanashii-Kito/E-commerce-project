@@ -141,7 +141,31 @@ const shop_catlog = [
   },
 ];
 
+const stockByCategory = {
+  Starfighter: 10,
+  "Shuttle & Landing Craft": 6,
+  "Capital Ship": 3,
+  "Component & Tech": 15,
+};
+
+const stockOverrides = {
+  "TIE Defender": 2,
+  Odin: 1,
+  Polaris: 1,
+};
+
+shop_catlog.forEach((item) => {
+  if (item.stock === undefined) {
+    item.stock = stockOverrides[item.name] ?? stockByCategory[item.category];
+  }
+});
+
 let shopping_cart = [];
+let currentItems = shop_catlog;
+
+const dis_code = ["imbroke", "discount", "meow"];
+const discountPercentage = 0.75;
+let appliedCode = false;
 
 function add_cat(productName) {
   const product = shop_catlog.find((item) => item.name === productName);
@@ -150,8 +174,18 @@ function add_cat(productName) {
     return "Product not found | ID:10T Error";
   }
 
-  shopping_cart.push(product);
+  if (product.stock <= 0) {
+    return "Out of Stock. Sorry";
+  }
 
+  const inCart = shopping_cart.find((item) => item.name === productName);
+
+  if (inCart) {
+    inCart.quantity++;
+  } else {
+    shopping_cart.push({ ...product, quantity: 1 });
+  }
+  product.stock--;
   return shopping_cart;
 }
 
@@ -162,18 +196,54 @@ function removeFromCart(productName) {
     return "Product not found | ID:10T Error1";
   }
 
-  shopping_cart.splice(index, 1);
+  const product = shop_catlog.find((item) => item.name === productName);
+  product.stock++;
+
+  shopping_cart[index].quantity--;
+  if (shopping_cart[index].quantity === 0) {
+    shopping_cart.splice(index, 1);
+  }
 
   return shopping_cart;
 }
 
+function clearCart() {
+  shopping_cart.forEach((cartItem) => {
+    const product = shop_catlog.find((item) => item.name === cartItem.name);
+    product.stock += cartItem.quantity;
+  });
+  shopping_cart = [];
+  appliedCode = false;
+  couponMessage.textContent = "";
+}
+
+function getSubtotal() {
+  return shopping_cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0,
+  );
+}
+
+function getDiscountAmmount() {
+  if (appliedCode) {
+    return getSubtotal() * discountPercentage;
+  }
+  return 0;
+}
+
 function calculateTotal() {
-  return shopping_cart.reduce((total, item) => total + item.price, 0);
+  return getSubtotal() - getDiscountAmmount();
 }
 
 const cart = document.querySelector(".tempdivcart");
 const cartItems = document.querySelector(".cart-items");
 const cartTotal = document.querySelector(".cart-total");
+const couponInput = document.querySelector("#coupon");
+const couponMessage = document.querySelector(".coupon-message");
+const couponForm = document.querySelector(".coupon-form");
+const applyBtn = document.querySelector(".apply-code");
+const clearBtn = document.querySelector(".clear-cart");
+const container = document.querySelector(".container");
 
 const showCart = document.querySelector(".cart-btn");
 
@@ -199,14 +269,37 @@ function renderCart() {
         `;
   }
 
+  // Learned smth new - format numbers nicely via .toLocaleString
+  // <br> - line break apparently i guess, interesting
+  let subtotal = getSubtotal();
+  let discount = getDiscountAmount();
+  let total = calculateTotal();
+
+  if (appliedCode) {
+    cartTotal.innerHTML =
+      "Subtotal: " +
+      subtotal.toLocaleString() +
+      " Credits <br>" +
+      "Discount (" +
+      appliedCode +
+      "): -" +
+      discount.toLocaleString() +
+      " Credits <br>" +
+      "Total: " +
+      total.toLocaleString() +
+      " Credits";
+  } else {
+    cartTotal.textContent = "Total: " + total.toLocaleString() + " Credits";
+  }
+
   shopping_cart.forEach((item) => {
     cartItems.insertAdjacentHTML(
       "beforeend",
       `
             <div class="cart-item">
                 <div>
-                    <h3>${item.name}</h3>
-                    <p>${item.price.toLocaleString()} Credits</p>
+                    <h3>${item.name} X ${item.quantity}</h3>
+                    <p>${(item.price * item.quantity).toLocaleString()} Credits</p>
                 </div>
                 <button class="remove-item" data-name="${item.name}">
                     Remove
@@ -215,11 +308,7 @@ function renderCart() {
             `,
     );
   });
-
-  cartTotal.textContent = `Total: ${calculateTotal().toLocaleString()} Credits`;
 }
-
-const container = document.querySelector(".container");
 
 function cat(items) {
   container.innerHTML = "";
@@ -242,7 +331,61 @@ function cat(items) {
       </div>`,
     );
   });
+
+  container.addEventListener("click", function (event) {
+    const btn = event.target.closest(".card-btn");
+    if (!btn) return;
+    add_cat(btn.dataset.name);
+    cat(currentItems);
+    if (cart.classList.contains("active")) {
+      renderCart();
+    }
+  });
 }
+
+cartItems.addEventListener("click", (e) => {
+  const btn = e.target.closest(".remove-item");
+  if (!btn) return;
+  removeFromCart(btn.dataset.name);
+  renderCart();
+  cat(currentItems);
+});
+
+clearBtn.addEventListener("click", () => {
+  clearCart();
+  renderCart();
+  cat(currentItems);
+});
+
+function applyCode() {
+  const code = couponInput.value.toLowerCase();
+  couponInput.value = "";
+
+  if (code === "") {
+    couponMessage.textContent = "Please enter a code.";
+    return;
+  }
+
+  if (appliedCode) {
+    couponMessage.textContent = `A code is already applied ("${appliedCode}"). Only one code per order.`;
+    return;
+  }
+  if (dis_codes.includes(code) === false) {
+    couponMessage.textContent = `"${code}" is not a valid discount code.`;
+    return;
+  }
+  appliedCode = code;
+  couponMessage.textContent = `Code "${code}" applied: ${discountPercentage * 100}% off!`;
+
+  renderCart();
+}
+
+applyBtn.addEventListener("click", applyCode);
+
+couponForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  appliedCode();
+});
 
 let filter = [];
 
