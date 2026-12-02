@@ -417,3 +417,11 @@ body {
 .tr1:hover {
   cursor: pointer;
 }
+
+.card-stock {
+  font-size: 1.5rem;
+  text-align: center;
+  margin: 0.4rem;
+  color: #ffffff;
+  font-weight: bold;
+}

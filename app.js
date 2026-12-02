@@ -164,7 +164,7 @@ let shopping_cart = [];
 let currentItems = shop_catlog;
 
 const dis_codes = ["imbroke", "discount", "meow"];
-const discountPercentage = 0.75;
+const discountPercentage = 0.25;
 let appliedCode = false;
 
 function add_cat(productName) {
@@ -215,6 +215,8 @@ function clearCart() {
   shopping_cart = [];
   appliedCode = false;
   couponMessage.textContent = "";
+  cat(currentItems);
+  renderCart();
 }
 
 function getSubtotal() {
@@ -324,24 +326,23 @@ function cat(items) {
           src="${item.image}"
           alt="${item.name}"
         />
+        <p class="card-stock">Stock: ${item.stock}</p>
         <p class="card-price frt3 blah">Price : ${item.price} Credits</p>
-        <button class="card-btn" data-name="${item.name}">
-        Add to Cart
-        </button>
+        <button class="card-btn" data-name="${item.name}">Add to Cart</button>
       </div>`,
     );
   });
-
-  container.addEventListener("click", function (event) {
-    const btn = event.target.closest(".card-btn");
-    if (!btn) return;
-    add_cat(btn.dataset.name);
-    cat(currentItems);
-    if (cart.classList.contains("active")) {
-      renderCart();
-    }
-  });
 }
+
+container.addEventListener("click", function (event) {
+  const btn = event.target.closest(".card-btn");
+  if (!btn) return;
+  add_cat(btn.dataset.name);
+  cat(currentItems);
+  if (cart.classList.contains("active")) {
+    renderCart();
+  }
+});
 
 cartItems.addEventListener("click", (e) => {
   const btn = e.target.closest(".remove-item");
@@ -384,7 +385,7 @@ applyBtn.addEventListener("click", applyCode);
 
 couponForm.addEventListener("submit", function (event) {
   event.preventDefault();
-  appliedCode();
+  applyCode();
 });
 
 let filter = [];
