@@ -78,7 +78,7 @@ const shop_catlog = [
   },
   {
     Manufacturer: "Sienar Fleet Systems",
-    name: "Immobilizer 418 Interdictor-class Heavy Cruiser",
+    name: "Immobilizer 418 Interdictor-class ",
     price: 52000000,
     category: "Capital Ship",
     image: "images/im2.webp",
